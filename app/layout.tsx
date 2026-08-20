@@ -66,8 +66,26 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 verify: { projectID: '6a872f9a6673454f49d409ed' },
                 url: 'https://general-runtime.voiceflow.com',
                 versionID: 'production',
-                voice: { url: 'https://runtime-api.voiceflow.com' }
+                voice: { url: 'https://runtime-api.voiceflow.com' },
+                assistant: {
+                  color: '#c64b2d',
+                  launcher: {
+                    type: 'label',
+                    label: 'Ai întrebări? Scrie-ne!'
+                  },
+                  spacing: {
+                    side: '20px',
+                    bottom: '100px'
+                  },
+                  persistence: 'localStorage'
+                }
               });
+              window.setTimeout(function() {
+                window.voiceflow.chat.proactive.push({
+                  type: 'text',
+                  payload: { message: 'Bună! Te pot ajuta cu meniul sau locația.' }
+                });
+              }, 1500);
             };
             v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs';
             v.type = 'text/javascript';
