@@ -1,0 +1,36 @@
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-manrope: Arial, Helvetica, sans-serif;
+  --font-fraunces: Georgia, "Times New Roman", serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: #fffaf1; color: #29221e; }
+::selection { background: #f5c47c; color: #29221e; }
+
+@layer base {
+  * { @apply border-stone-200; }
+  body { @apply font-sans antialiased; }
+  a, button { @apply outline-none focus-visible:ring-2 focus-visible:ring-paprika focus-visible:ring-offset-2 focus-visible:ring-offset-cream; }
+}
+
+@layer components {
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-paprika/15 bg-white/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-paprika; }
+  .section-title { @apply font-display text-4xl leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl; }
+  .section-copy { @apply mt-5 max-w-2xl text-base leading-7 text-stone-600 sm:text-lg; }
+  .button-primary { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-paprika px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-paprika/20 transition duration-300 hover:-translate-y-0.5 hover:bg-[#ac3d23] hover:shadow-xl; }
+  .button-secondary { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-extrabold text-ink shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-saffron/60 hover:bg-[#fff7e9]; }
+  .section-shell { @apply mx-auto max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .reveal { @apply translate-y-5 opacity-0 transition duration-700 ease-out; }
+  .reveal[data-visible="true"] { @apply translate-y-0 opacity-100; }
+}
+
+.leaflet-container { height: 100%; width: 100%; font-family: Arial, Helvetica, sans-serif; }
+.leaflet-control-attribution { font-size: 9px !important; }
+.map-pin { display: grid; height: 38px; width: 38px; place-items: center; border: 3px solid #fffaf1; border-radius: 999px; background: #c64b2d; color: white; box-shadow: 0 7px 18px rgba(99, 35, 20, .35); font-size: 18px; }
